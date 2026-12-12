@@ -1,5 +1,7 @@
 ﻿# Known vulnerabilities and security gaps
 
+> **Disclosure note:** This is a public documentation repository and this page summarizes source-audit findings. Do not add credentials, private deployment details, or exploit reproductions here. Share further sensitive evidence only through a maintainer-controlled private channel.
+
 ## Current-user JWT verification bypass
 
 The supplied source audit identifies an active JWT signature verification bypass in the current-user dependency and a default developer user used by normal dependencies. Token claim decoding without signature validation is not authentication. This is a material limitation.

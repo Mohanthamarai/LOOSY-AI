@@ -16,7 +16,7 @@ Runtime readiness varies. Voice, desktop and integrations are partial; multi-use
 
 ## Version ambiguity
 
-App metadata/health uses 2.0.0 in the supplied report; package metadata reports 1.0.2. Reconcile before using version badges as a release guarantee.
+The application interface label is V.03; this documentation showcase is version 2.0.0. They are separate labels, and no release mapping is verified. In the audited backend snapshot, `app/core/version.py` and `pyproject.toml` report 1.0.2; the source intelligence report also records a 2.0.0 health/version label. Reconcile these artifacts before treating any number as a release guarantee.
 
 ## Evidence
 
