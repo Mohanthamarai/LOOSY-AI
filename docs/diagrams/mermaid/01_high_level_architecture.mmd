@@ -1,0 +1,16 @@
+flowchart LR
+  U[User] -->|text/voice| UI[WebUI / Voice Client]
+  UI -->|REST/SSE/WebSocket| API[FastAPI Application]
+  API --> CHAT[Chat/Voice Routers]
+  CHAT --> GRAPH[LangGraph Agent State Machine]
+  GRAPH --> CLASSIFIER[Classifier]
+  CLASSIFIER --> PLAN[Planner / Clarification]
+  PLAN --> SECURITY[Security Agent]
+  SECURITY -->|approved| GATE[Tool Registry + Gateway]
+  SECURITY -->|confirmation/denial| API
+  GATE --> TOOLS[Browser / Desktop / Files / Docs / Development / Integrations]
+  GRAPH --> OLLAMA[Ollama llama3.1:8b]
+  GRAPH --> MEMORY[Memory and RAG]
+  MEMORY --> SQLITE[(SQLite)]
+  MEMORY --> CHROMA[(Local ChromaDB)]
+  TOOLS --> OS[Windows OS / Browser / Provider APIs]

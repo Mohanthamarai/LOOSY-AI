@@ -1,0 +1,150 @@
+﻿site_name: LOOSY Documentation
+site_description: Source-backed technical documentation for LOOSY, a local-first personal AI assistant.
+site_url: https://mohanthamarai.github.io/LOOSY-AI/
+repo_url: https://github.com/Mohanthamarai/LOOSY-AI
+repo_name: Mohanthamarai/LOOSY-AI
+copyright: Copyright &copy; Mohanthamarai — Documentation showcase
+nav:
+  - Home: index.md
+  - Project Intelligence: project-intelligence.md
+  - Overview:
+      - Introduction: overview/introduction.md
+      - Product vision: overview/vision.md
+      - Capabilities: overview/capabilities.md
+      - Project status: overview/status.md
+  - Architecture:
+      - System overview: architecture/system.md
+      - Frontend: architecture/frontend.md
+      - Backend: architecture/backend.md
+      - API architecture: architecture/api.md
+      - Data flow: architecture/data-flow.md
+  - AI intelligence:
+      - Agent brain: intelligence/brain.md
+      - Orchestration: intelligence/orchestration.md
+      - Intent classification: intelligence/intent.md
+      - Reasoning and planning: intelligence/planning.md
+      - Execution and recovery: intelligence/execution.md
+  - Voice engine:
+      - Voice architecture: voice/architecture.md
+      - Wake word and VAD: voice/wake-vad.md
+      - Speech recognition: voice/stt.md
+      - Voice authentication: voice/authentication.md
+      - Speech synthesis: voice/tts.md
+  - Automation:
+      - Tool registry and gateway: automation/tool-gateway.md
+      - Browser automation: automation/browser.md
+      - Desktop automation: automation/desktop.md
+      - Filesystem operations: automation/filesystem.md
+      - Human approval: automation/approval.md
+  - Memory:
+      - Memory architecture: memory/architecture.md
+      - Conversation context: memory/context.md
+      - Long-term memory and RAG: memory/rag.md
+      - Database: memory/database.md
+  - Security:
+      - Security architecture: security/architecture.md
+      - Authentication and permissions: security/authentication.md
+      - Risk and approvals: security/controls.md
+      - Audit logging: security/audit.md
+      - Known vulnerabilities: security/known-vulnerabilities.md
+  - API reference:
+      - Endpoints: api/endpoints.md
+      - Examples: api/examples.md
+      - Streaming and events: api/streaming.md
+      - Errors: api/errors.md
+  - Reports:
+      - Documentation validation: reports/documentation-validation.md
+  - Engineering:
+      - Installation: engineering/setup.md
+      - Configuration and dependencies: engineering/configuration.md
+      - Testing: engineering/testing.md
+      - Troubleshooting: engineering/troubleshooting.md
+  - Project:
+      - Feature inventory: project/feature-inventory.md
+      - Implementation status: project/status.md
+      - Roadmap: project/roadmap.md
+      - Known issues: project/known-issues.md
+  - Gallery:
+      - Visual gallery: gallery/index.md
+      - Diagram library: diagrams/index.md
+  - Research archive:
+      - Index: research/index.md
+      - Project overview: research/01_PROJECT_OVERVIEW.md
+      - Codebase inventory: research/02_CODEBASE_INVENTORY.md
+      - Project specification: research/03_PROJECT_SPECIFICATION.md
+      - System architecture: research/04_SYSTEM_ARCHITECTURE.md
+      - AI agent architecture: research/05_AI_AGENT_ARCHITECTURE.md
+      - Voice assistant architecture: research/06_VOICE_ASSISTANT_ARCHITECTURE.md
+      - Feature inventory: research/07_FEATURE_INVENTORY.md
+      - API documentation: research/08_API_DOCUMENTATION.md
+      - Memory and database: research/09_MEMORY_AND_DATABASE.md
+      - Security architecture: research/10_SECURITY_ARCHITECTURE.md
+      - Technology stack: research/11_TECHNOLOGY_STACK.md
+      - Visual diagram specifications: research/12_VISUAL_DIAGRAM_SPECIFICATIONS.md
+      - Testing and known issues: research/13_TESTING_AND_KNOWN_ISSUES.md
+      - Development roadmap: research/14_DEVELOPMENT_ROADMAP.md
+      - GitHub documentation plan: research/15_GITHUB_DOCUMENTATION_PLAN.md
+      - Documentation audit: research/16_DOCUMENTATION_AUDIT.md
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo/loosy-mark.svg
+  favicon: assets/logo/loosy-mark.svg
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+plugins:
+  - search
+  - mermaid2
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+extra_css:
+  - assets/stylesheets/loosy.css
+extra_javascript:
+  - assets/javascripts/loosy.js
+extra:
+  generator: false
+
+
+
+
+

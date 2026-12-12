@@ -1,0 +1,15 @@
+erDiagram
+  USERS ||--o{ SESSIONS : owns
+  SESSIONS ||--o{ MESSAGES : contains
+  USERS ||--o{ MEMORIES : owns
+  USERS ||--o{ TASKS : owns
+  SESSIONS ||--o{ TASKS : contains
+  USERS ||--o{ TOOL_APPROVALS : owns
+  TASKS o|--|| TOOL_APPROVALS : active_approval
+  USERS ||--o{ REMINDERS : owns
+  USERS ||--o{ CALENDAR_EVENTS : owns
+  USERS ||--o{ SCHEDULED_ACTIONS : owns
+  USERS ||--o{ BACKGROUND_AUTOMATIONS : owns
+  BACKGROUND_AUTOMATIONS ||--o{ AUTOMATION_HISTORY : history
+  USERS ||--o{ NOTIFICATIONS : owns
+  USERS ||--o{ AUDIT_LOGS : owns

@@ -1,0 +1,8 @@
+flowchart LR
+  REQ[Browser/API Request] --> POLICY[Browser URL + Domain Policy]
+  POLICY -->|deny| BLOCK[Blocked Result]
+  POLICY -->|allow| PW[Playwright Session]
+  PW --> ACTION[Navigate / Click / Fill / Extract]
+  ACTION --> PAGE[Page State]
+  PAGE --> VERIFY[Text/Link/Table/Screenshot Verification]
+  VERIFY --> RESULT[Structured ToolResult]

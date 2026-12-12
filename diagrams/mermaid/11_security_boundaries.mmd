@@ -1,0 +1,15 @@
+flowchart TB
+  EXT[Remote/Local Client] --> LOOP{Loopback Host?}
+  LOOP -->|no| BLOCK[403 Rejected]
+  LOOP -->|yes| MW[FastAPI Security Middleware]
+  MW --> DEP{get_current_user}
+  DEP -->|active| DEFAULT[Fixed Default User]
+  MW --> ROUTER[API Router]
+  ROUTER --> INPUT[Input Sanitizer]
+  INPUT --> TOOL{Tool Request?}
+  TOOL -->|no| RESPONSE[Response]
+  TOOL -->|yes| GATE[ToolGateway]
+  GATE --> FS[Filesystem Policy]
+  GATE --> BROWSER[Browser Policy]
+  GATE --> DESKTOP[Desktop Policy]
+  GATE --> APPROVAL[Fingerprint Approval]

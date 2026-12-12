@@ -1,0 +1,14 @@
+flowchart TD
+  EXEC[Tool Execution] --> RESULT{Result}
+  RESULT -->|success| NEXT[Advance Plan]
+  RESULT -->|confirmation/denied| TERMINAL[Synthesize/Report Hold]
+  RESULT -->|failed side-effect| TERMINAL
+  RESULT -->|retryable error| RETRY{retry_count < 2}
+  RETRY -->|yes| RECOVER[Error Recovery]
+  RETRY -->|no| SYNTH[Synthesize Failure]
+  RECOVER --> EXEC
+  NEXT --> LIMIT{step_count > 15?}
+  LIMIT -->|yes| SYNTH
+  LIMIT -->|no| PLAN{steps remain?}
+  PLAN -->|yes| EXEC
+  PLAN -->|no| SYNTH

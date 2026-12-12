@@ -1,0 +1,13 @@
+flowchart TD
+  STEP[Structured Plan Step] --> REG[ToolRegistry lookup]
+  REG -->|missing| DENY[Fail closed]
+  REG -->|found| VALID[Parameter validation]
+  VALID -->|invalid| DENY
+  VALID --> RISK[Policy and risk assessment]
+  RISK -->|denied| DENY
+  RISK -->|confirmation| APPROVAL[Pending approval record]
+  APPROVAL -->|approve| EXEC[Fingerprint-verified execution]
+  APPROVAL -->|deny/expire| DENY
+  RISK -->|safe| EXEC
+  EXEC --> RESULT[ToolResult]
+  RESULT --> VERIFY[Graph result/routing verification]

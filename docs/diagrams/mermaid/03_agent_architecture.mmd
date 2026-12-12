@@ -1,0 +1,23 @@
+flowchart TD
+  START[Human Message] --> C[Classifier]
+  C -->|conversation| CONV[Conversation]
+  C -->|reasoning| REASON[Reasoning]
+  C -->|action| PLAN[Planner]
+  C -->|missing information| CLARIFY[Clarification]
+  C -->|knowledge| KNOW[Knowledge]
+  C -->|research| SEARCH[Research]
+  CONV --> MEM[Memory]
+  REASON --> SYNTH[Synthesizer]
+  PLAN --> SEC[Security]
+  CLARIFY --> SYNTH
+  SEC -->|deny/hold| SYNTH
+  SEC -->|approve| EXEC[Executor Routing]
+  EXEC --> UG[Universal Tool Controller]
+  UG --> GATE[Tool Gateway]
+  GATE --> TOOL[Registered Tool]
+  TOOL --> RECOVER[Success / Error Recovery]
+  RECOVER --> SYNTH
+  KNOW --> SYNTH
+  SEARCH --> SYNTH
+  SYNTH --> MEM
+  MEM --> END[Return to User]

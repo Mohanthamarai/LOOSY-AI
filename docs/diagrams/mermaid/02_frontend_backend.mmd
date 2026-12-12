@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant Browser
+  participant WebUI as Static WebUI /ui
+  participant API as FastAPI /api/v1
+  participant DB as SQLite
+  participant Agent as LangGraph
+  participant Ollama
+  Browser->>WebUI: Load HTML/CSS/JS
+  Browser->>API: POST chat/message
+  API->>DB: Resolve/create session
+  API->>Agent: Invoke graph
+  Agent->>Ollama: Chat/reason/plan/synthesize
+  Ollama-->>Agent: Model result
+  Agent-->>API: Response/tool result
+  API-->>Browser: JSON/SSE

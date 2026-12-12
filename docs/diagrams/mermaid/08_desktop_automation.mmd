@@ -1,0 +1,8 @@
+flowchart TD
+  REQ[Desktop/API Request] --> APP[Allowed App Check]
+  APP -->|blocked| DENY[Denied]
+  APP -->|allowed| RISK[Power/Action Risk Policy]
+  RISK -->|confirmation| APPROVE[Human Approval]
+  RISK -->|safe| METHOD[Registry/UIA/Shortcuts/PyAutoGUI]
+  APPROVE --> METHOD
+  METHOD --> VERIFY[Window/App State Verification]

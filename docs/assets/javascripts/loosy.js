@@ -1,0 +1,2 @@
+﻿/* Progressive enhancement only: core navigation and search stay in MkDocs Material. */
+document.addEventListener('DOMContentLoaded',()=>{const cards=document.querySelectorAll('.loosy-card');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('loosy-reveal');observer.unobserve(entry.target)}}),{threshold:.12});cards.forEach(card=>observer.observe(card));});

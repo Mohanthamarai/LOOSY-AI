@@ -1,0 +1,12 @@
+flowchart LR
+  MIC[Microphone / Base64 Audio] --> NOISE[Noise Suppression]
+  NOISE --> VAD[VAD]
+  VAD -->|no speech| STOP[No Speech Result]
+  VAD -->|speech| WAKE[Optional Audio Wake Word]
+  WAKE -->|miss| STOP
+  WAKE -->|detected| STT[STT faster-whisper]
+  STT --> EMOTION[Emotion]
+  EMOTION --> TEXTWAKE[Text Wake-word / Skills]
+  TEXTWAKE --> GRAPH[Agent Graph]
+  GRAPH --> TTS[TTS Streaming]
+  TTS --> AUDIO[Audio Response]
