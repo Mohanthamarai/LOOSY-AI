@@ -1,0 +1,16 @@
+flowchart TD
+  EXEC[Tool or plan step] --> RESULT{Outcome}
+  RESULT -->|success| ADVANCE[Advance current workflow]
+  RESULT -->|approval pending or denied| HOLD[Return held or denied state]
+  RESULT -->|non-retryable failure| ERROR[Record and synthesize failure]
+  RESULT -->|retryable failure where configured| RETRY{Retry budget remains?}
+  RETRY -->|yes| RECOVER[Recover or retry step]
+  RETRY -->|no| ERROR
+  RECOVER --> EXEC
+  ADVANCE --> MORE{More planned work?}
+  MORE -->|yes| EXEC
+  MORE -->|no| RESPONSE[Build final response]
+  HOLD --> RESPONSE
+  ERROR --> RESPONSE
+  NOTE[Retry and verification behavior is tool/path-specific; not a global guarantee]:::note
+  classDef note fill:#232529,stroke:#81BFE8,color:#F2F0E9

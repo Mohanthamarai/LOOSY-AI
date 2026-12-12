@@ -1,4 +1,4 @@
-﻿site_name: LOOSY Documentation
+site_name: LOOSY Documentation
 site_description: Source-backed technical documentation for LOOSY, a local-first personal AI assistant.
 site_url: https://mohanthamarai.github.io/LOOSY-AI/
 repo_url: https://github.com/Mohanthamarai/LOOSY-AI
@@ -66,40 +66,26 @@ nav:
       - Known issues: project/known-issues.md
   - Gallery:
       - Visual gallery: gallery/index.md
+      - Screenshot inventory: gallery/screenshot-inventory.md
       - Diagram library: diagrams/index.md
-  - Research archive:
+  - Research and evidence:
       - Index: research/index.md
-      - Project overview: research/01_PROJECT_OVERVIEW.md
-      - Codebase inventory: research/02_CODEBASE_INVENTORY.md
-      - Project specification: research/03_PROJECT_SPECIFICATION.md
-      - System architecture: research/04_SYSTEM_ARCHITECTURE.md
-      - AI agent architecture: research/05_AI_AGENT_ARCHITECTURE.md
-      - Voice assistant architecture: research/06_VOICE_ASSISTANT_ARCHITECTURE.md
-      - Feature inventory: research/07_FEATURE_INVENTORY.md
-      - API documentation: research/08_API_DOCUMENTATION.md
-      - Memory and database: research/09_MEMORY_AND_DATABASE.md
-      - Security architecture: research/10_SECURITY_ARCHITECTURE.md
-      - Technology stack: research/11_TECHNOLOGY_STACK.md
-      - Visual diagram specifications: research/12_VISUAL_DIAGRAM_SPECIFICATIONS.md
-      - Testing and known issues: research/13_TESTING_AND_KNOWN_ISSUES.md
-      - Development roadmap: research/14_DEVELOPMENT_ROADMAP.md
-      - GitHub documentation plan: research/15_GITHUB_DOCUMENTATION_PLAN.md
-      - Documentation audit: research/16_DOCUMENTATION_AUDIT.md
+      - Evidence map: research/evidence-map.md
 theme:
   name: material
   custom_dir: overrides
-  logo: assets/logo/loosy-mark.svg
-  favicon: assets/logo/loosy-mark.svg
+  logo: assets/logo/loosy-symbol.svg
+  favicon: assets/logo/loosy-symbol.svg
   palette:
     - scheme: slate
-      primary: indigo
-      accent: cyan
+      primary: deep orange
+      accent: orange
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
     - scheme: default
-      primary: indigo
-      accent: cyan
+      primary: deep orange
+      accent: orange
       toggle:
         icon: material/weather-night
         name: Switch to dark mode

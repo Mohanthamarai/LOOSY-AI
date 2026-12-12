@@ -32,4 +32,4 @@ Items below are future work from the supplied research, not shipped capabilities
 - Establish SQLite versus PostgreSQL deployment scope and justify Redis if retained.
 - Validate signed installer/update and any container deployment before making release claims.
 
-The source research roadmap is preserved at [14_DEVELOPMENT_ROADMAP.md](../research/14_DEVELOPMENT_ROADMAP.md).
+Research coverage and source relationships are summarized in the [curated evidence map](../research/evidence-map.md).

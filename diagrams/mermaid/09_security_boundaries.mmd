@@ -1,0 +1,12 @@
+﻿flowchart TB
+  CLIENT[Local client] --> LOOP{Loopback request?}
+  LOOP -->|rejected| BLOCK[403 / startup guard]
+  LOOP -->|accepted| API[FastAPI route]
+  API --> IDENTITY[Current-user dependency]
+  IDENTITY -. current limitation: JWT signature bypass .-> DEV[Default developer identity]
+  API --> AG[Agent or domain service]
+  AG --> GW[ToolGateway]
+  GW --> POLICY[Filesystem / browser / desktop policies]
+  GW --> APPROVAL[Action-bound approval when required]
+  POLICY --> TOOL[Registered tool execution]
+  APPROVAL -->|revalidated| TOOL

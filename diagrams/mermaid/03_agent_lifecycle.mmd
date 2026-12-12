@@ -1,0 +1,16 @@
+﻿flowchart TD
+  INPUT[User request] --> EFFECT[Information/action classification]
+  EFFECT --> CLASS[Domain and capability classification]
+  CLASS --> PLAN[Planner and graph state]
+  PLAN --> VALID{Required data and capability available?}
+  VALID -->|No| CLARIFY[Clarification response]
+  VALID -->|Yes| POLICY[Policy and risk checks]
+  POLICY --> GATE[ToolRegistry and ToolGateway]
+  GATE -->|approval required| APPROVAL[Human approval]
+  APPROVAL -->|approved and revalidated| RUN[Registered tool execution]
+  APPROVAL -->|denied or expired| HOLD[Blocked result]
+  GATE -->|allowed| RUN
+  RUN --> RESULT[Tool result or error]
+  RESULT --> SYNTH[Response synthesis]
+  CLARIFY --> SYNTH
+  HOLD --> SYNTH

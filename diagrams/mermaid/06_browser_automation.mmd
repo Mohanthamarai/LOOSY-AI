@@ -1,0 +1,11 @@
+﻿flowchart LR
+  REQUEST[Browser request] --> URL[Browser URL and action policy]
+  URL -->|blocked| DENY[Return blocked result]
+  URL -->|allowed| PW[Playwright session]
+  PW --> INSPECT[Navigate / inspect / preview]
+  INSPECT --> ACTION{Consequential action?}
+  ACTION -->|no| RESULT[Structured result]
+  ACTION -->|yes| GATE[ToolGateway approval path]
+  GATE -->|approved and revalidated| SUBMIT[Perform action]
+  GATE -->|denied or expired| DENY
+  SUBMIT --> RESULT

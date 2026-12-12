@@ -1,9 +1,9 @@
-timeline
-  title LOOSY Evidence-Based Roadmap
-  Milestone 1 : Real JWT and multi-user auth
-  Milestone 2 : Complete API, voice, browser, desktop tests
-  Milestone 3 : Secret, audit, and backup privacy hardening
-  Milestone 4 : Voice hardware/platform validation
-  Milestone 5 : Agent verification and replanning
-  Milestone 6 : Live integration certification
-  Milestone 7 : Deployment, packaging, and release readiness
+flowchart LR
+  AUTH[Restore JWT validation and define multi-user auth] --> TESTS[Expand isolated API and integration tests]
+  TESTS --> PRIVACY[Harden secret, audit and backup privacy]
+  PRIVACY --> VOICE[Validate voice devices and platform matrix]
+  VOICE --> AGENT[Improve plan verification and recovery]
+  AGENT --> PROVIDERS[Certify live provider integrations]
+  PROVIDERS --> RELEASE[Validate deployment, packaging and release readiness]
+  CLASS[All nodes are proposed work from the research snapshot, not shipped milestones]:::note
+  classDef note fill:#232529,stroke:#81BFE8,color:#F2F0E9

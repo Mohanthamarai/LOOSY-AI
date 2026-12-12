@@ -1,15 +1,16 @@
-sequenceDiagram
-  participant Browser
-  participant WebUI as Static WebUI /ui
+﻿sequenceDiagram
+  participant B as Browser
+  participant UI as Static Web UI
   participant API as FastAPI /api/v1
-  participant DB as SQLite
-  participant Agent as LangGraph
-  participant Ollama
-  Browser->>WebUI: Load HTML/CSS/JS
-  Browser->>API: POST chat/message
-  API->>DB: Resolve/create session
-  API->>Agent: Invoke graph
-  Agent->>Ollama: Chat/reason/plan/synthesize
-  Ollama-->>Agent: Model result
-  Agent-->>API: Response/tool result
-  API-->>Browser: JSON/SSE
+  participant DB as SQLAlchemy store
+  participant G as Agent graph
+  participant O as Ollama
+  B->>UI: Load /ui
+  B->>API: POST chat/message
+  API->>DB: Resolve session and persist user message
+  API->>G: Invoke request workflow
+  G->>O: Local model operation when required
+  O-->>G: Model result
+  G-->>API: Response or tool result
+  API->>DB: Persist assistant response as wired
+  API-->>B: JSON or chat stream

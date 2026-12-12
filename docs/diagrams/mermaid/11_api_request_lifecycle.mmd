@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant Client
+  participant API as FastAPI route
+  participant Auth as Current-user dependency
+  participant Agent as Agent graph
+  participant Gateway as Tool gateway
+  participant Store as SQL / memory
+  Client->>API: HTTP request
+  API->>Auth: Resolve user and request scope
+  Note over Auth: Source audit records JWT signature bypass and development identity fallback
+  Auth-->>API: Resolved current-user context
+  API->>Agent: Validated chat or command input
+  opt Tool action proposed
+    Agent->>Gateway: Named action and parameters
+    Gateway->>Gateway: Apply registry, risk and policy checks
+    opt Approval required
+      Gateway-->>Client: Pending action state via application route
+    end
+  end
+  Agent->>Store: Persist applicable context and results
+  Store-->>Agent: Persistence result
+  Agent-->>API: Response or pending/failure state
+  API-->>Client: JSON or route-specific stream response

@@ -1,3 +1,3 @@
-﻿# Screenshot inventory
+# Screenshot inventory
 
-The supplied research archive contains no verified application screenshots. Do not replace this note with mock product UI and label it as a real capture. Add screenshots only after capturing a named application build and confirming that personal data, credentials and local paths are removed.
+No verified application screenshot was supplied in the research ZIP or identity reference. The attached image is a conceptual robot brand image displayed inside a browser page, not a LOOSY application capture. Do not describe the generated robot artwork or architecture illustrations as screenshots. Add real product captures only after capturing a named application build and removing personal data, credentials and local paths.

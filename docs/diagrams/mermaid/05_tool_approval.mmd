@@ -1,0 +1,13 @@
+﻿flowchart TD
+  STEP[Named tool and parameters] --> REG[ToolRegistry lookup]
+  REG -->|unknown| BLOCK[Reject / return tool error]
+  REG -->|found| VALID[Tool validation]
+  VALID -->|invalid| BLOCK
+  VALID --> RISK[Gateway policy and risk assessment]
+  RISK -->|deny| BLOCK
+  RISK -->|approval required| HUMAN[Pending action approval]
+  HUMAN -->|approved; fingerprint revalidated| EXEC[Execute registered tool]
+  HUMAN -->|denied, expired or changed| BLOCK
+  RISK -->|allowed| EXEC
+  EXEC --> RESULT[Structured ToolResult]
+  RESULT --> TASK[Task / agent result handling]

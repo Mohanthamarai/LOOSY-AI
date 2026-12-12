@@ -1,3 +1,3 @@
-﻿# Icon inventory
+# Icon inventory
 
-Brand mark: `../logo/loosy-mark.svg`. This showcase uses simple status pills and CSS rather than a separate icon font for capability states.
+Custom line icons for AI intelligence, voice, memory, automation and security. The companion logo is in `../logo/loosy-logo.svg`.

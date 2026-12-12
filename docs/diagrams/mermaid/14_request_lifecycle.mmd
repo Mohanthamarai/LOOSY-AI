@@ -1,0 +1,26 @@
+sequenceDiagram
+  actor User
+  participant UI as Web UI
+  participant API as FastAPI
+  participant Graph as LangGraph workflow
+  participant Gateway as Tool gateway
+  participant Approval as Approval service
+  participant Memory as SQL / retrieval
+  User->>UI: Enter text or use available voice route
+  UI->>API: Submit request to a mounted route
+  API->>Graph: Validate and dispatch supported input
+  Graph->>Graph: Classify, plan and select response path
+  opt A registered tool is proposed
+    Graph->>Gateway: Tool name and parameters
+    Gateway->>Gateway: Enforce policy and risk checks
+    opt Consequential action requires approval
+      Gateway->>Approval: Create action-bound pending decision
+      Approval-->>UI: Pending/decision state through route
+      UI-->>User: Present decision state where wired
+    end
+  end
+  Graph->>Memory: Persist applicable conversation/result context
+  Memory-->>Graph: Stored or retrieved context
+  Graph-->>API: Response or action state
+  API-->>UI: JSON or route-specific stream
+  UI-->>User: Render response

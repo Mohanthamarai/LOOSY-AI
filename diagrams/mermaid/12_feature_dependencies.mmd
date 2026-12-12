@@ -1,0 +1,18 @@
+flowchart TD
+  API[FastAPI application] --> CHAT[Chat and agent graph]
+  API --> VOICE[Voice routes and services]
+  API --> ADMIN[Diagnostics and operations]
+  CHAT --> MODEL[Configured Ollama path]
+  CHAT --> TOOLS[Tool registry and gateway]
+  CHAT --> MEMORY[Memory and retrieval]
+  TOOLS --> BROWSER[Browser capability]
+  TOOLS --> DESKTOP[Desktop capability]
+  TOOLS --> FILES[Filesystem capability]
+  TOOLS --> PROVIDERS[Optional integrations]
+  MEMORY --> SQL[(SQL persistence)]
+  MEMORY --> VECTORS[(Chroma retrieval)]
+  VOICE --> STT[Optional STT runtime]
+  VOICE --> TTS[Optional TTS runtime]
+  VOICE --> AUTH[Voice identity path]
+  LIMIT[Edges show source-level relationships, not guaranteed runtime availability]:::note
+  classDef note fill:#232529,stroke:#81BFE8,color:#F2F0E9

@@ -1,0 +1,11 @@
+flowchart LR
+  REQUEST[Desktop request] --> APP{Target allowed?}
+  APP -->|no| DENY[Return denied]
+  APP -->|yes| POLICY[Risk and scope policy]
+  POLICY -->|approval required| APPROVAL[Action-bound approval]
+  POLICY -->|permitted| EXEC[Registered desktop method]
+  APPROVAL -->|approved and revalidated| EXEC
+  APPROVAL -->|denied or expired| HOLD[Return held result]
+  EXEC --> RESULT[Tool result]
+  NOTE[Platform, installed tools and allowlists constrain availability]:::note
+  classDef note fill:#232529,stroke:#81BFE8,color:#F2F0E9

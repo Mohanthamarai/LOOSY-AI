@@ -1,0 +1,12 @@
+﻿flowchart LR
+  CHAT[Chat or agent context] --> MEM[Memory service]
+  MEM --> SQL[(SQL Memory records)]
+  MEM --> CHROMA[(Chroma memory collections)]
+  DOC[Knowledge upload] --> CHUNK[Parse and chunk]
+  CHUNK --> EMBED[Local hash embedding]
+  EMBED --> KNOW[(Chroma knowledge collection)]
+  QUERY[Context query] --> SEARCH[Scoped retrieval]
+  SQL --> SEARCH
+  CHROMA --> SEARCH
+  KNOW --> SEARCH
+  SEARCH --> CONTEXT[Context returned to agent]

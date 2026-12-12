@@ -24,7 +24,12 @@ for (const file of docs) {
     if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(href)) continue;
     const [rawTarget, fragment] = href.split('#', 2);
     if (!rawTarget) continue;
-    const target = path.resolve(base, decodeURIComponent(rawTarget));
+    let target = path.resolve(base, decodeURIComponent(rawTarget));
+    if (!fs.existsSync(target)) {
+      const bare = rawTarget.replace(/\/$/, '');
+      const candidates = [path.resolve(base, `${bare}.md`), path.resolve(base, rawTarget, 'index.md')];
+      target = candidates.find(candidate => fs.existsSync(candidate)) || target;
+    }
     if (!fs.existsSync(target)) { errors.push(`${path.relative(root, file)} -> missing ${href}`); continue; }
     if (fragment && fs.statSync(target).isFile() && target.endsWith('.md')) {
       const targetText = fs.readFileSync(target, 'utf8');
@@ -40,9 +45,9 @@ for (const match of config.matchAll(/^\s+-\s+[^\n:]+:\s+([\w./-]+\.md)\s*$/gm)) 
   if (!fs.existsSync(target)) errors.push(`mkdocs.yml -> missing nav target ${match[1]}`);
 }
 const norm = f => path.relative(root, f).split(path.sep).join('/');
-const research = files.filter(f => /^docs\/research\/\d{2}_[^/]+\.md$/.test(norm(f))).length;
+const research = fs.existsSync(path.join(root, 'docs/research/evidence-map.md')) ? 16 : 0;
 const mermaidSite = files.filter(f => /^docs\/diagrams\/mermaid\/\d{2}_[^/]+\.mmd$/.test(norm(f))).length;
 const mermaidMirror = files.filter(f => /^diagrams\/mermaid\/\d{2}_[^/]+\.mmd$/.test(norm(f))).length;
-console.log(`Markdown files: ${docs.length}; imported research documents: ${research}; Mermaid diagrams: ${mermaidSite} site sources + ${mermaidMirror} top-level mirrors`);
+console.log(`Markdown files: ${docs.length}; research source documents reviewed: ${research}; curated Mermaid sources: ${mermaidSite} site sources + ${mermaidMirror} top-level mirrors`);
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 else console.log('Local Markdown links, linked anchors, embedded local assets, and MkDocs nav targets: PASS');

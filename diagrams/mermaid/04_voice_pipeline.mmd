@@ -1,12 +1,14 @@
-flowchart LR
-  MIC[Microphone / Base64 Audio] --> NOISE[Noise Suppression]
-  NOISE --> VAD[VAD]
-  VAD -->|no speech| STOP[No Speech Result]
-  VAD -->|speech| WAKE[Optional Audio Wake Word]
-  WAKE -->|miss| STOP
-  WAKE -->|detected| STT[STT faster-whisper]
-  STT --> EMOTION[Emotion]
-  EMOTION --> TEXTWAKE[Text Wake-word / Skills]
-  TEXTWAKE --> GRAPH[Agent Graph]
-  GRAPH --> TTS[TTS Streaming]
-  TTS --> AUDIO[Audio Response]
+﻿flowchart LR
+  AUDIO[Audio payload or capture] --> PREP[Decode and prepare]
+  PREP --> VAD[VAD: energy / optional WebRTC]
+  VAD -->|speech| WAKE{Wake gate enabled?}
+  VAD -->|no speech| STOP[No-speech result]
+  WAKE -->|yes| MATCH[Wake-word path]
+  WAKE -->|no| STT[Local faster-whisper STT]
+  MATCH -->|matched| AUTH[Optional owner verification]
+  MATCH -->|not matched| STOP
+  AUTH -->|accepted| STT
+  AUTH -->|rejected| STOP
+  STT --> AG[Chat / agent request path]
+  AG --> TTS[Piper or Windows TTS path]
+  TTS --> OUT[Audio response where requested]

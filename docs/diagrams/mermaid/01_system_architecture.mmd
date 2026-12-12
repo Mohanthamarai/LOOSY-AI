@@ -1,0 +1,17 @@
+﻿flowchart LR
+  U[User text or audio] --> UI[Static browser UI]
+  UI --> API[FastAPI routers]
+  API --> AG[Agent and task path]
+  AG <--> LLM[Configured local Ollama]
+  AG <--> MEM[SQL memory and Chroma RAG]
+  AG --> REG[ToolRegistry]
+  REG --> GW[ToolGateway policy and approval]
+  GW -->|permitted| TOOLS[Browser / desktop / filesystem tools]
+  GW -->|approval required| HITL[Approval service and UI/API]
+  HITL -->|revalidated| TOOLS
+  TOOLS --> STORE[Local data or optional provider]
+  AG --> RESP[Response synthesis]
+  RESP --> API
+  API --> UI
+  UI -. separate audio API path .-> VOICE[Voice pipeline]
+  VOICE --> AG
