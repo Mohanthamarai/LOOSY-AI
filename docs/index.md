@@ -1,37 +1,67 @@
-<div class="loosy-hero">
-<div class="loosy-hero__copy">
-<p class="loosy-kicker">LOOSY | EMBODIED INTELLIGENCE | VERSION 2.0.0*</p>
-<h1>Here. With you.</h1>
-<p>A familiar presence, ready for your next thought. Explore the source-backed technical documentation for LOOSY, a local-first personal assistant.</p>
-<p><a class="loosy-button" href="architecture/system/">Architecture</a> <a class="loosy-button loosy-button--quiet" href="gallery/">Visual gallery</a></p>
+<div class="loosy-home">
+<section class="loosy-hero" aria-labelledby="loosy-title">
+  <div class="loosy-hero__copy">
+    <p class="loosy-kicker">LOOSY <span>—</span> EMBODIED INTELLIGENCE</p><h1 id="loosy-title">Here.<br><span>With you.</span></h1>
+    <p class="loosy-hero__lede">A familiar presence, ready for your next thought. Explore the engineering behind LOOSY, a local-first personal assistant shaped around voice, memory and carefully controlled actions.</p>
+    <div class="loosy-actions"><a class="loosy-button" href="architecture/system/">Explore architecture <span aria-hidden="true">↗</span></a><a class="loosy-button loosy-button--quiet" href="project-intelligence/">Read technical details</a></div>
+    <div class="loosy-meta" aria-label="Project versions"><span><b>APP LABEL</b> V.03</span><span><b>DOCS SHOWCASE</b> 2.0.0</span><span><b>STATUS</b> SOURCE AUDITED</span></div>
+    <p class="loosy-caption">Application and documentation version labels come from separate audited locations. Their relationship is unverified.</p>
+  </div>
+  <figure class="loosy-hero__art"><div class="loosy-hero__halo" aria-hidden="true"></div><img src="../assets/hero/loosy-hero.svg" alt="Original LOOSY brand illustration: a friendly ivory robot companion with a dark faceplate and warm Ember eyes"><figcaption><span class="loosy-live-dot" aria-hidden="true"></span> ORIGINAL BRAND ILLUSTRATION <span>·</span> NOT AN APPLICATION SCREENSHOT</figcaption></figure>
+  <div class="loosy-hero__index" aria-hidden="true">01 <span>/</span> EMBODIED INTELLIGENCE</div>
+</section>
+<section class="loosy-proofbar" aria-label="Documentation scope"><span>LOCAL-FIRST ASSISTANT</span><i></i><span>VOICE + AGENT WORKFLOWS</span><i></i><span>IMPLEMENTATION-LABELLED</span><i></i><span>ENGINEERING SHOWCASE</span></section>
+<section class="loosy-section" id="system" aria-labelledby="system-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">01 / SYSTEM MAP</p><h2 id="system-heading">A system with clear boundaries.</h2></div><p>Follow the inspected request path from the browser UI through FastAPI, agent services and the guarded tool boundary. Open a component to see its role and source references.</p></div>
+  <div class="loosy-architecture"><figure class="loosy-architecture__visual"><img src="../assets/diagrams/system-architecture.svg" alt="Audited LOOSY system architecture showing the UI, API, agents, model integration, memory and tool gateway"><figcaption>SOURCE-BASED SYSTEM OVERVIEW <span>·</span> OPTIONAL INTEGRATIONS DEPEND ON ENVIRONMENT</figcaption></figure>
+  <div class="loosy-explorer" data-architecture-explorer>
+    <details open><summary><span class="loosy-step">01</span> Interface &amp; API <span class="loosy-status">IMPLEMENTED</span></summary><p>The browser UI calls FastAPI route groups for chat, tasks and voice. Device capture and optional providers depend on runtime environment.</p><a href="architecture/frontend/">Frontend</a><a href="architecture/api/">API architecture</a></details>
+    <details><summary><span class="loosy-step">02</span> Agent workflow <span class="loosy-status">IMPLEMENTED</span></summary><p>Classification, planning and LangGraph orchestration route requests and named capabilities. Model-backed behavior depends on local Ollama configuration.</p><a href="intelligence/orchestration/">Agent orchestration</a></details>
+    <details><summary><span class="loosy-step">03</span> Gateway &amp; tools <span class="loosy-status">PARTIAL</span></summary><p>Registered tool dispatch passes through policy and approval services in the audited path. Coverage depends on each route and capability.</p><a href="automation/tool-gateway/">Tool gateway</a><a href="automation/approval/">Approval workflow</a></details>
+    <details><summary><span class="loosy-step">04</span> Storage &amp; retrieval <span class="loosy-status">IMPLEMENTED</span></summary><p>SQLAlchemy-backed records and Chroma retrieval support memory and document search; provider availability and fallback behavior vary by path.</p><a href="memory/architecture/">Memory architecture</a></details>
+    <p class="loosy-source-note">Implementation labels describe code evidence, not a guarantee of a configured or production-ready deployment. <a href="project/feature-inventory/">View feature evidence</a>.</p>
+  </div></div>
+</section>
+<section class="loosy-section" id="intelligence" aria-labelledby="intelligence-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">02 / AI INTELLIGENCE</p><h2 id="intelligence-heading">From intent to a grounded response.</h2></div><p>The documented path combines deterministic routing with model-backed planning. Labels separate source-backed mechanisms from outcomes that depend on configuration.</p></div>
+  <div class="loosy-feature"><div class="loosy-feature__copy"><div class="loosy-label"><span class="loosy-live-dot"></span> AUDITED WORKFLOW</div><h3>Perceive. Understand. Plan. Act. Check.</h3><p>Requests are classified and routed, then may enter a plan and guarded tool dispatch. A response is synthesized from the result or a clarification/blocked outcome.</p>
+    <ol class="loosy-pipeline"><li><b>01</b> Input &amp; classification</li><li><b>02</b> Intent routing</li><li><b>03</b> Plan &amp; validate</li><li><b>04</b> Policy &amp; execute</li><li><b>05</b> Result handling</li></ol><p class="loosy-note"><strong>Configuration-dependent:</strong> model-backed reasoning and tool outcomes depend on Ollama, the selected model and registered capability.</p><a class="loosy-textlink" href="intelligence/planning/">Explore reasoning and planning <span aria-hidden="true">→</span></a></div>
+    <figure class="loosy-feature__visual"><img src="../assets/diagrams/ai-agent-lifecycle.svg" alt="Source-based agent lifecycle diagram showing request classification, planning, validation, guarded execution and response synthesis"><figcaption>AGENT LIFECYCLE <span>·</span> EVIDENCE-LABELLED</figcaption></figure></div>
+</section>
+<section class="loosy-section" id="voice" aria-labelledby="voice-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">03 / VOICE INTELLIGENCE</p><h2 id="voice-heading">A voice path, stage by stage.</h2></div><p>The backend voice pipeline is documented from audio input through transcription and speech output. The website animation is illustrative; it does not represent a live app capture.</p></div>
+  <div class="loosy-voice-card"><div class="loosy-voice-card__top"><span>VOICE INTERACTION / VISUAL STUDY</span><span class="loosy-mono">STT ? AGENT ? TTS</span></div>
+    <div class="loosy-voice-card__visuals"><picture class="loosy-wave-picture"><source media="(prefers-reduced-motion: reduce)" srcset="../assets/animations/voice-waveform-static.png"><img class="loosy-wave" src="../assets/animations/voice-waveform.gif" alt="Decorative animated voice waveform illustrating an audio signal"></picture><figure class="loosy-state-reel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/animations/robot-states-static.png"><img src="../assets/animations/robot-states.gif" alt="Animated LOOSY companion moving through Idle, Listening, Thinking, and Speaking state illustrations"></picture><figcaption>ROBOT STATE ANIMATION <span>·</span> DOCUMENTATION ARTWORK</figcaption></figure></div>
+    <div class="loosy-state-grid" aria-label="LOOSY interface states represented in the supplied product identity reference"><div><span class="loosy-state-dot loosy-state-dot--idle"></span><b>IDLE</b><small>Waiting</small></div><div><span class="loosy-state-dot loosy-state-dot--listen"></span><b>LISTENING</b><small>Input state</small></div><div><span class="loosy-state-dot loosy-state-dot--think"></span><b>THINKING</b><small>Processing state</small></div><div><span class="loosy-state-dot loosy-state-dot--speak"></span><b>SPEAKING</b><small>Output state</small></div></div>
+    <p class="loosy-note">The state artwork illustrates the product identity reference; it is not a recording of application behavior. Reduced-motion settings receive a four-state still.</p></div>
+  <div class="loosy-voice-details"><figure><img src="../assets/diagrams/voice-pipeline.svg" alt="Audited backend voice path: audio decoding, optional denoising and VAD, wake and identity gates, local STT, agent response and TTS"><figcaption>BACKEND VOICE PIPELINE</figcaption></figure>
+    <div class="loosy-stage-list"><div><b>01 / INPUT</b><span>Audio payload or transcription request; device capture is a separate capability.</span></div><div><b>02 / RECOGNITION</b><span>Local faster-whisper path; wake handling, VAD and owner verification are optional gates.</span></div><div><b>03 / RESPONSE</b><span>Chat/agent response can be followed by local TTS, subject to installed models and platform.</span></div><a class="loosy-textlink" href="voice/architecture/">Read the voice architecture <span aria-hidden="true">→</span></a></div></div>
+</section>
+<section class="loosy-section" id="automation" aria-labelledby="automation-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">04 / CONTROLLED AUTOMATION</p><h2 id="automation-heading">Actions cross an explicit boundary.</h2></div><p>Tool proposals are dispatched through named capabilities. Policy can permit, block or require a human decision before eligible execution.</p></div>
+  <div class="loosy-feature loosy-feature--reverse"><figure class="loosy-feature__visual"><img src="../assets/diagrams/tool-execution.svg" alt="Tool execution diagram showing registry dispatch, policy evaluation, approval when required, execution and structured result"><figcaption>TOOL EXECUTION <span>·</span> APPROVAL IS CONDITIONAL</figcaption></figure>
+  <div class="loosy-feature__copy"><div class="loosy-label"><span class="loosy-live-dot"></span> GATEWAY-MEDIATED PATH</div><h3>Permission before side effects.</h3><p>The audited registry and gateway path checks policy and risk. Where approval is required, the decision is bound to the proposed action and revalidated before execution.</p><div class="loosy-control-list"><span>Named tool registration</span><span>Policy and risk assessment</span><span>Conditional human approval</span><span>Result or blocked outcome</span></div><p class="loosy-note">Coverage is route and capability dependent. This documentation does not claim every application action follows the same path.</p><a class="loosy-textlink" href="automation/tool-gateway/">Inspect the tool gateway <span aria-hidden="true">→</span></a></div></div>
+</section>
+<section class="loosy-section" id="memory-security" aria-labelledby="memory-security-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">05 / MEMORY &amp; SECURITY</p><h2 id="memory-security-heading">Context with a visible trust boundary.</h2></div><p>Explore the data paths alongside their assumptions. Security notes are source-review findings, not certification or a penetration-test result.</p></div>
+  <div class="loosy-duo-grid"><article class="loosy-system-card"><div class="loosy-system-card__head"><span>MEMORY / RETRIEVAL</span><span>LOCAL DATA PATHS</span></div><img src="../assets/diagrams/memory-architecture.svg" alt="Memory architecture connecting conversational services, SQL records, local embeddings, Chroma collections and retrieved context"><h3>Structured records + retrieval</h3><p>SQLAlchemy-backed records and Chroma collections support memory and document retrieval. Local hash embeddings are not neural semantic embeddings; quality is not benchmarked.</p><a class="loosy-textlink" href="memory/architecture/">Explore memory <span aria-hidden="true">→</span></a></article>
+  <article class="loosy-system-card loosy-system-card--security"><div class="loosy-system-card__head"><span>SECURITY / TRUST BOUNDARY</span><span>REVIEW FINDINGS</span></div><img src="../assets/diagrams/security-boundaries.svg" alt="Security boundary diagram showing local client, API controls, current-user path, agent, gateway, approval and local data"><h3>Controls, caveats, and scope</h3><p>The source snapshot includes local-boundary checks and tool controls with material authentication caveats. Keep deployments local and review the detailed findings before exposing services.</p><a class="loosy-textlink" href="security/architecture/">Read security architecture <span aria-hidden="true">→</span></a></article></div>
+</section>
+<section class="loosy-section loosy-showcase" id="application" aria-labelledby="application-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">06 / PRODUCT SHOWCASE</p><h2 id="application-heading">The real application belongs here.</h2></div><p>We only show verified application captures. No desktop screenshot is currently available in this repository or supplied research assets.</p></div>
+  <div class="loosy-screenshot-pending"><div class="loosy-screenshot-pending__mark" aria-hidden="true">L</div><div><span class="loosy-label">SCREENSHOT NOT PROVIDED</span><h3>Application capture pending</h3><p>The robot above is original brand illustration. It is not a screenshot and does not depict the live application UI. The gallery records screenshot availability.</p><a class="loosy-button loosy-button--quiet" href="gallery/screenshot-inventory/">View screenshot inventory</a></div></div>
+</section>
+<section class="loosy-section loosy-docs" id="documentation" aria-labelledby="docs-heading">
+  <div class="loosy-section__heading"><div><p class="loosy-kicker">07 / ENGINEERING DOCUMENTATION</p><h2 id="docs-heading">Go deeper, with evidence.</h2></div><p>Use the documentation search or follow a topic below. Each page keeps implementation status and environment limits visible.</p></div>
+  <div class="loosy-grid">
+    <a class="loosy-card" href="overview/introduction/"><span class="loosy-card__number">01</span><h3>Product overview</h3><p>Identity, capabilities and project status.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="architecture/system/"><span class="loosy-card__number">02</span><h3>System architecture</h3><p>Frontend, backend, APIs and data flow.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="intelligence/orchestration/"><span class="loosy-card__number">03</span><h3>AI intelligence</h3><p>Classification, planning, execution and recovery.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="voice/architecture/"><span class="loosy-card__number">04</span><h3>Voice engine</h3><p>Recognition, authentication and synthesis paths.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="automation/approval/"><span class="loosy-card__number">05</span><h3>Automation &amp; approval</h3><p>Tool boundaries and human decisions.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="memory/architecture/"><span class="loosy-card__number">06</span><h3>Memory &amp; RAG</h3><p>Structured storage and document retrieval.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="security/architecture/"><span class="loosy-card__number">07</span><h3>Security</h3><p>Trust boundaries, controls and known gaps.</p><span class="loosy-card__arrow">↗</span></a>
+    <a class="loosy-card" href="engineering/setup/"><span class="loosy-card__number">08</span><h3>Engineering</h3><p>Setup, configuration and verification notes.</p><span class="loosy-card__arrow">↗</span></a>
+  </div><p class="loosy-docs__foot">Documentation showcase <strong>2.0.0</strong> <span>·</span> Application interface label <strong>V.03</strong> <span>·</span> Relationship unverified</p>
+</section>
 </div>
-<div class="loosy-hero__art"><img src="assets/hero/loosy-hero.svg" alt="Original illustration of the ivory LOOSY robot companion"></div>
-</div>
-
-<p class="loosy-caption">Original brand illustration based on the supplied identity reference, not an application screenshot. Version metadata differs across audited package locations; see <a href="project/status/#version-ambiguity">project status</a>.</p>
-
-## Explore the system
-
-<div class="loosy-grid">
-<div class="loosy-card"><h3>Architecture</h3><p>Trace the browser UI, FastAPI routes, agent workflow, tool boundary and storage.</p><a href="architecture/system/">Open system architecture -></a></div>
-<div class="loosy-card"><h3>AI intelligence</h3><p>Understand classification, planning, graph routing, tool dispatch and recovery.</p><a href="intelligence/orchestration/">Open agent orchestration -></a></div>
-<div class="loosy-card"><h3>Voice engine</h3><p>Follow audio input through optional wake handling, VAD, speech recognition and output.</p><a href="voice/architecture/">Open voice architecture -></a></div>
-<div class="loosy-card"><h3>Controlled automation</h3><p>See how registered tools pass through policy and conditional approval.</p><a href="automation/tool-gateway/">Open the tool gateway -></a></div>
-<div class="loosy-card"><h3>Memory and knowledge</h3><p>Review relational persistence, conversation context and document retrieval.</p><a href="memory/architecture/">Open memory architecture -></a></div>
-<div class="loosy-card"><h3>Security posture</h3><p>Read the current trust boundary and known authentication gaps.</p><a href="security/architecture/">Open security architecture -></a></div>
-</div>
-
-## Evidence before claims
-
-This site describes an inspected source snapshot. "Implemented" means code evidence exists; it does not guarantee a live, fully configured deployment. Voice hardware, external providers, browser and desktop paths, and model availability depend on the environment. The current-user path's JWT verification bypass is called out in the [security findings](security/known-vulnerabilities.md).
-
-## Project snapshot
-
-- Product identity: **LOOSY &mdash; Embodied Intelligence**; tagline: **Here. With you.**
-- Version: source metadata includes 2.0.0; package metadata in the audited snapshot reports 1.0.2.
-- Primary model path: local Ollama integration.
-- Backend: FastAPI, SQLAlchemy, SQLite default and ChromaDB for local retrieval.
-- Agent workflow: LangGraph-based graph with planning and guarded tool execution.
-- Scope: documentation showcase only; this repository does not include application source code.
-
-Research coverage and source relationships are summarized in the [curated evidence map](research/evidence-map.md). Nine maintained Mermaid diagrams are catalogued in the [diagram library](diagrams/index.md).

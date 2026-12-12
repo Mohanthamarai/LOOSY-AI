@@ -1,2 +1,9 @@
-﻿/* Progressive enhancement only: core navigation and search stay in MkDocs Material. */
-document.addEventListener('DOMContentLoaded',()=>{const cards=document.querySelectorAll('.loosy-card');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('loosy-reveal');observer.unobserve(entry.target)}}),{threshold:.12});cards.forEach(card=>observer.observe(card));});
+﻿/* Native disclosure controls provide the explorer interaction; JS only keeps it tidy. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const explorer=document.querySelector('[data-architecture-explorer]');
+  if(!explorer)return;
+  const items=[...explorer.querySelectorAll('details')];
+  items.forEach(item=>item.addEventListener('toggle',()=>{
+    if(item.open)items.forEach(other=>{if(other!==item)other.open=false;});
+  }));
+});
